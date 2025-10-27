@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloseEyes</title>
+     <link rel="stylesheet" href="/lenskart-clone/css/navbar.css">
+     <link rel="stylesheet" href="/lenskart-clone/css/home.css">
+</head>
+<body>
+      
+<nav>
+  <div class="logo">
+    <img src="/lenskart-clone/assets/brand.jpg" alt="Logo">
+    <span>CloseEyes</span>
+  </div>
+     <input type="text"  class="search bar">
+    <button class="button">
+    Search
+    </button>
+    <button class="hamburger" aria-label="Toggle menu">☰</button>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="products.html">Men</a>
+    <a href="products.html">Women</a>
+    <a href="products.html">Kids</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+
+<section class="hero-section">
+    <!-- background video: replace sources with your files in assets/ -->
+    <video class="hero-video" autoplay muted loop playsinline poster="/lenskart-clone/assets/hero-poster.jpg" aria-hidden="true">
+      <source src="/lenskart-clone/assets/hero-video.webm" type="video/webm">
+      <source src="/lenskart-clone/assets/hero-video.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero-content">
+        <h1>Welcome to CloseEyes</h1>
+        <p>Discover the perfect eyewear for your style</p>
+    </div>
+    
+    <div class="slider">
+        <div class="slide-track">
+            <!-- First set of images -->
+            <div class="slide">
+                <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTKWUAHb2kYOM91cSh8yQ5_FTz90Yy7U_xV6f_uFNITvPspJkLDrkguEPWD-TYoh_klAB9zinswO-5RCRFyecm0eZCjqr0f5bK-E6b4xVgzPUSP7o0XoLDbJw" alt="Sunglasses">
+            </div>
+            <div class="slide">
+                <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRcRFynaF33nkkm-7VRAvwZY9wKuRBp1grVUwzRbeCAD4t33S_czsJWrwm6z51sM_rZcDewwCIt5rNSb94WJN9RLZyT8Gdd" alt="Sunglasses">
+            </div>
+            <div class="slide">
+                <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQQpHKEHQug3TSUHf3pcx5hNTzTX8wyyoRlPdA17M2z5YFM_7oRVrIjSSoIuVUZZ3uLmbM2dVbjobvad34U8VnlIascjkCDZ6K7A4tKZ2LnJvaqPtWIYzoRsg" alt="Sunglasses">
+            </div>
+            <div class="slide">
+                <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcT0Cw4UAPZ1qa2wAsU9_L2lcPjhyFW9jgncE4ZcygKRcKcYEvuyPJEsX4rfcTXQnXGm9Q6489bitAxjlB55rpVlJnkWjUQdYKDx_cIh14xnKu03aP0dAk6F4A" alt="Sunglasses">
+            </div>
+            
+            <div class="slide">
+                <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTKWUAHb2kYOM91cSh8yQ5_FTz90Yy7U_xV6f_uFNITvPspJkLDrkguEPWD-TYoh_klAB9zinswO-5RCRFyecm0eZCjqr0f5bK-E6b4xVgzPUSP7o0XoLDbJw" alt="Sunglasses">
+            </div>
+            <div class="slide">
+                <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRcRFynaF33nkkm-7VRAvwZY9wKuRBp1grVUwzRbeCAD4t33S_czsJWrwm6z51sM_rZcDewwCIt5rNSb94WJN9RLZyT8Gdd" alt="Sunglasses">
+            </div>
+            <div class="slide">
+                <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQQpHKEHQug3TSUHf3pcx5hNTzTX8wyyoRlPdA17M2z5YFM_7oRVrIjSSoIuVUZZ3uLmbM2dVbjobvad34U8VnlIascjkCDZ6K7A4tKZ2LnJvaqPtWIYzoRsg" alt="Sunglasses">
+            </div>
+            <div class="slide">
+                <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcT0Cw4UAPZ1qa2wAsU9_L2lcPjhyFW9jgncE4ZcygKRcKcYEvuyPJEsX4rfcTXQnXGm9Q6489bitAxjlB55rpVlJnkWjUQdYKDx_cIh14xnKu03aP0dAk6F4A" alt="Sunglasses">
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="/lenskart-clone/js/search.js">
+  
+</script>
+<script>
+    // Pause slider animation on touch devices while touching
+    (function(){
+        const slider = document.querySelector('.slider');
+        const track = document.querySelector('.slide-track');
+        if(!slider || !track) return;
+
+        slider.addEventListener('touchstart', function(){
+            slider.classList.add('touching');
+            track.style.animationPlayState = 'paused';
+        }, {passive: true});
+
+        slider.addEventListener('touchend', function(){
+            slider.classList.remove('touching');
+            // small delay to avoid immediate restart during swipe
+            setTimeout(()=> track.style.animationPlayState = 'running', 300);
+        });
+    })();
+</script>
+<script>
+    // Respect reduced-motion and handle autoplay fallback for hero video
+    (function(){
+        const vid = document.querySelector('.hero-video');
+        if(!vid) return;
+
+        const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (mq && mq.matches) {
+            vid.pause();
+            vid.style.display = 'none';
+            return;
+        }
+
+        // Try to play; if autoplay blocked, hide video (poster remains)
+        vid.play().catch(() => {
+            vid.style.display = 'none';
+        });
+    })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,148 @@
+ nav {
+    right: 0;
+    background-color: #0c0c0c;
+    color: white;
+    padding: 10px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    width: auto;
+    box-sizing: border-box;
+  }
+
+  
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo img {
+    width: 50px;       
+    height: 50px;
+    border-radius: 50%;  
+    object-fit: cover;   
+    border: 2px solid white;
+  }
+
+  .logo span {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: white;
+  }
+
+ 
+  .nav-links {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    transition: 0.3s;
+  }
+
+  .nav-links a:hover {
+    color: #00e6b8;
+  }
+
+  .content {
+    margin-top: 80px;
+    padding: 20px;
+  }
+  .button{
+    height: auto;
+    border-radius: 30px;
+    width: 100px;
+    
+  }
+  .button :hover {
+    color: aqua;
+    size: 50px;
+  }
+
+
+nav {
+  justify-content: flex-start;
+}
+
+
+input.search {
+  flex: 1 1 360px;
+  min-width: 0;
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  outline: none;
+}
+
+button.button {
+  flex: 0 0 auto;
+  position: relative;
+  padding: 8px 14px 8px 36px;
+  border-radius: 4px;
+  border: none;
+  background: #0400e66a;
+  color: #000;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.button::before {
+  content: '🔍';
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+}
+
+.nav-links {
+  margin-left: auto;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.hamburger {
+  display: none;
+  margin-left: 12px;
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: white;
+}
+
+@media (max-width: 800px) {
+  nav { padding: 8px 12px; gap: 8px; }
+  input.search { flex-basis: 180px; }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    right: 12px;
+    background: #0c0c0c;
+    padding: 10px;
+    border-radius: 6px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    display: none;
+    min-width: 160px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  }
+
+  .hamburger { display: inline-flex; }
+
+  nav.open .nav-links { display: flex; }
+}

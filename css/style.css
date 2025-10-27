@@ -1,0 +1,8 @@
+.hero-section {
+       background-image: url("/lenskart-clone/assets/hero.jpg");
+       height: 50%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: relative;
+}
